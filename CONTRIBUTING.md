@@ -7,14 +7,14 @@ This repository is part of the **Travel Management Platform** (API, web and mobi
 1. **Start from a Linear issue.** Every change has a Linear issue (`CHA-123`) with acceptance criteria. Large features are planned in Linear before any code is written.
 2. **Create a branch from `main`** named after the issue:
 
-   | Linear label on the issue | Branch name |
-   |---|---|
-   | Feature (or no type label) | `feature/cha-123-issue-title` |
-   | Bug | `bug/cha-123-issue-title` |
+   | Linear label on the issue                           | Branch name                       |
+   | --------------------------------------------------- | --------------------------------- |
+   | Feature (or no type label)                          | `feature/cha-123-issue-title`     |
+   | Bug                                                 | `bug/cha-123-issue-title`         |
    | Improvement (refactoring, config, dependencies, CI) | `improvement/cha-123-issue-title` |
-   | docs | `docs/cha-123-issue-title` |
+   | docs                                                | `docs/cha-123-issue-title`        |
 
-   Don't type branch names by hand: open the issue in Linear and press **Ctrl/Cmd + Shift + .** (*Copy git branch name*). The format is `{label}/{issue-identifier}-{issue-title}`, configured in Linear's GitHub integration settings. The issue ID in the name lets Linear link the branch and move the issue automatically.
+   Don't type branch names by hand: open the issue in Linear and press **Ctrl/Cmd + Shift + .** (_Copy git branch name_). The format is `{label}/{issue-identifier}-{issue-title}`, configured in Linear's GitHub integration settings. The issue ID in the name lets Linear link the branch and move the issue automatically.
 
 3. **Commit using [Conventional Commits](https://www.conventionalcommits.org/):**
 

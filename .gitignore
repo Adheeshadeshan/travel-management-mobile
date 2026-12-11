@@ -169,3 +169,16 @@ android/
 *.p8
 *.p12
 *.mobileprovision
+node_modules/
+expo-env.d.ts
+.kotlin/
+*.orig.*
+*.key
+.metro-health-check*
+npm-debug.*
+*.pem
+*.tsbuildinfo
+
+# env files: never commit real values; the example file documents the variables
+.env
+.env*.local
