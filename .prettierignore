@@ -1,0 +1,10 @@
+.expo/
+dist/
+web-build/
+coverage/
+node_modules/
+android/
+ios/
+pnpm-lock.yaml
+expo-env.d.ts
+src/lib/api/generated/
