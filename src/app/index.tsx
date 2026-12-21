@@ -1,9 +1,13 @@
 import { StyleSheet, Text } from "react-native";
 
 import { Screen } from "@/components/ui/screen";
+import { ApiStatusCard } from "@/features/system/components/api-status-card";
+import { useApiStatus } from "@/features/system/hooks/use-api-status";
 import { colors } from "@/theme";
 
 export default function HomeScreen() {
+  const { status, retry, isChecking } = useApiStatus();
+
   return (
     <Screen>
       <Text style={styles.eyebrow}>CUSTOMER APP</Text>
@@ -14,6 +18,7 @@ export default function HomeScreen() {
         View bookings and itineraries, upload travel documents and pay invoices. Sign-in is coming
         soon.
       </Text>
+      <ApiStatusCard status={status} onRetry={retry} isRetrying={isChecking} />
     </Screen>
   );
 }

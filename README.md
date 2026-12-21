@@ -70,11 +70,50 @@ If the phone can't connect (e.g. on public or office Wi-Fi), run `pnpm start --t
 
 ### Environment variables
 
-| Variable                   | Description                                                                                                                                                                                                                             |
-| -------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `EXPO_PUBLIC_API_BASE_URL` | Base URL of [travel-management-api](https://github.com/Adheeshadeshan/travel-management-api). On a phone use your PC's LAN IP (e.g. `http://192.168.1.20:5080`), never `localhost`; on the Android emulator use `http://10.0.2.2:5080`. |
+| Variable                   | Description                                                                                                                                                                                               |
+| -------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `EXPO_PUBLIC_API_BASE_URL` | Base URL of [travel-management-api](https://github.com/Adheeshadeshan/travel-management-api), as seen from the device. See [Reaching the local API from a device](#reaching-the-local-api-from-a-device). |
 
-`EXPO_PUBLIC_*` values are bundled into the app, so they are **not secret**. Variables are validated in [`src/lib/env.ts`](src/lib/env.ts).
+`EXPO_PUBLIC_*` values are bundled into the app, so they are **not secret**. Variables are validated in [`src/lib/env.ts`](src/lib/env.ts). After changing `.env`, restart Metro with `pnpm start --clear` so the new value is bundled.
+
+### Reaching the local API from a device
+
+The app runs on the phone or emulator, so `localhost` there means the device itself, not your PC. Pick the setup that matches how you run the app:
+
+| Running on                         | `EXPO_PUBLIC_API_BASE_URL`                                        | Extra setup                           |
+| ---------------------------------- | ----------------------------------------------------------------- | ------------------------------------- |
+| Android emulator                   | `http://localhost:5080`                                           | `adb reverse tcp:5080 tcp:5080`       |
+| Android phone over USB             | `http://localhost:5080`                                           | `adb reverse tcp:5080 tcp:5080`       |
+| Phone over Wi-Fi (Android, iPhone) | `http://<your PC's LAN IP>:5080`, e.g. `http://192.168.1.20:5080` | API on all interfaces + firewall rule |
+
+**Emulator or USB phone (recommended):** `adb reverse` forwards the device's `localhost:5080` to port 5080 on your PC, so the API can keep listening on `localhost` only:
+
+```bash
+adb reverse tcp:5080 tcp:5080
+adb reverse --list               # should show tcp:5080 tcp:5080
+```
+
+The forwarding is lost when the emulator, the phone or adb restarts: run the command again after each restart.
+
+> **Why not `10.0.2.2`?** It is the emulator's usual alias for the PC, but on newer emulator images (e.g. API 37) requests from apps to `10.0.2.2` can hang until they time out, even though `adb shell` reaches it. `adb reverse` avoids the problem.
+
+**Phone over Wi-Fi:**
+
+1. Find your PC's LAN IP with `ipconfig` (the `IPv4 Address` of the Wi-Fi adapter). It can change when you switch networks, so check it again if the app stops connecting.
+2. Start the API on all interfaces instead of `localhost` only, from the API repository:
+   ```bash
+   dotnet run --project src/TravelManagement.Api --urls http://0.0.0.0:5080
+   ```
+3. Allow port 5080 through Windows Firewall on private networks (once, in an administrator PowerShell):
+   ```powershell
+   New-NetFirewallRule -DisplayName "Travel Management API (dev)" -Direction Inbound -Protocol TCP -LocalPort 5080 -Profile Private -Action Allow
+   ```
+4. Check from the phone's browser that `http://<LAN IP>:5080/health/live` shows `Healthy`.
+
+**Check it works:** the home screen shows **API healthy** with the API version. If it shows **API unavailable**:
+
+- "could not be reached": the URL is wrong or not reachable from the device; check the table above.
+- "taking too long to respond": the API is reachable but slow, usually because the database is waking up after being idle. Tap **Retry** after a few seconds.
 
 ### Scripts
 
