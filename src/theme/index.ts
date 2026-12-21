@@ -6,6 +6,9 @@ export const colors = {
   text: "#0F172A",
   textMuted: "#64748B",
   border: "#E2E8F0",
+  success: "#10B981",
+  danger: "#DC2626",
+  dangerSurface: "#FEF2F2",
 } as const;
 
 export const spacing = {
